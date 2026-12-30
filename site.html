@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="description" content="Miguelzinho Studio — sites profissionais, aplicativos e convites interativos personalizados.">
+  <title>Miguelzinho Studio | Experiências Digitais</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
+
+    :root {
+      --bg:#0b0f19;
+      --surface:#111827;
+      --text:#f7f8ff;
+      --muted:#aab3c7;
+      --cyan:#38bdf8;
+      --blue:#3b82f6;
+      --purple:#8b5cf6;
+      --pink:#d946ef;
+      --border:rgba(255,255,255,.10);
+      --glass:rgba(17,24,39,.68);
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Inter,sans-serif;
+      overflow-x:hidden;
+    }
+
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:
+        radial-gradient(circle at 15% 10%,rgba(59,130,246,.16),transparent 28%),
+        radial-gradient(circle at 85% 28%,rgba(139,92,246,.18),transparent 30%),
+        var(--bg);
+    }
+
+    body::after {
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+      background-size:48px 48px;
+      mask-image:linear-gradient(to bottom,#000,transparent);
+    }
+
+    a { color:inherit;text-decoration:none; }
+    button,input { font:inherit; }
+    section[id] { scroll-margin-top:90px; }
+
+    .container { width:min(1120px,92%);margin-inline:auto; }
+    .section { padding:92px 0; }
+
+    .section-title {
+      text-align:center;
+      max-width:720px;
+      margin:0 auto 42px;
+    }
+
+    .eyebrow {
+      display:inline-block;
+      margin-bottom:14px;
+      color:#82d8ff;
+      font-size:.78rem;
+      font-weight:800;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+
+    .section-title h2 {
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(2rem,5vw,3.2rem);
+      margin:0 0 14px;
+      line-height:1.1;
+    }
+
+    .section-title p {
+      color:var(--muted);
+      line-height:1.7;
+      margin:0;
+    }
+
+    .gradient-text {
+      background:linear-gradient(90deg,var(--cyan),#a78bfa,var(--pink));
+      background-clip:text;
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .header {
+      position:fixed;
+      inset:0 0 auto;
+      z-index:50;
+      background:rgba(11,15,25,.78);
+      border-bottom:1px solid var(--border);
+      backdrop-filter:blur(18px);
+    }
+
+    .nav {
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo {
+      font-family:'Space Grotesk',sans-serif;
+      font-size:1.15rem;
+      font-weight:700;
+    }
+
+    .logo span { color:var(--cyan); }
+
+    .nav-links {
+      display:flex;
+      gap:26px;
+      align-items:center;
+    }
+
+    .nav-links a {
+      color:var(--muted);
+      font-size:.92rem;
+      font-weight:600;
+      transition:.2s;
+    }
+
+    .nav-links a:hover { color:#fff; }
+
+    .nav-cta {
+      padding:11px 18px;
+      border:1px solid #ffffff24;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--blue),var(--purple));
+      color:#fff!important;
+    }
+
+    .menu-btn {
+      display:none;
+      border:0;
+      background:transparent;
+      color:#fff;
+      font-size:1.6rem;
+      cursor:pointer;
+    }
+
+    .hero {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:130px 0 80px;
+      position:relative;
+    }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:70px;
+      align-items:center;
+    }
+
+    .hero h1 {
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(3.2rem,7vw,6.2rem);
+      line-height:.96;
+      letter-spacing:-.055em;
+      margin:0 0 24px;
+    }
+
+    .hero p {
+      max-width:620px;
+      color:var(--muted);
+      font-size:1.12rem;
+      line-height:1.75;
+      margin:0 0 32px;
+    }
+
+    .hero-actions {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:15px 22px;
+      border:0;
+      border-radius:999px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .btn-primary {
+      background:linear-gradient(110deg,var(--blue),var(--purple),var(--pink));
+      color:#fff;
+      box-shadow:0 12px 35px rgba(79,70,229,.28);
+    }
+
+    .btn-primary:hover {
+      transform:translateY(-3px);
+      box-shadow:0 16px 45px rgba(139,92,246,.38);
+    }
+
+    .btn-secondary {
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      color:#fff;
+    }
+
+    .btn-secondary:hover { background:rgba(255,255,255,.12); }
+
+    .hero-art {
+      height:430px;
+      border:1px solid var(--border);
+      border-radius:28px;
+      background:linear-gradient(145deg,rgba(59,130,246,.12),rgba(139,92,246,.10),rgba(255,255,255,.025));
+      box-shadow:0 30px 80px #0008,inset 0 1px #fff2;
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-art::before {
+      content:"";
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--blue),var(--purple),var(--pink));
+      filter:blur(70px);
+      opacity:.65;
+    }
+
+    .code-window {
+      position:absolute;
+      width:82%;
+      border:1px solid #ffffff20;
+      border-radius:18px;
+      background:rgba(7,11,20,.82);
+      box-shadow:0 20px 60px #0009;
+      overflow:hidden;
+    }
+
+    .code-top {
+      height:42px;
+      padding:14px;
+      border-bottom:1px solid #ffffff10;
+    }
+
+    .dot {
+      display:inline-block;
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#ff5f57;
+      margin-right:6px;
+    }
+
+    .dot:nth-child(2) { background:#febc2e; }
+    .dot:nth-child(3) { background:#28c840; }
+
+    .code-lines {
+      padding:24px;
+      font-family:monospace;
+      color:#aeb9d4;
+      line-height:2;
+    }
+
+    .code-lines b { color:#67d9ff; }
+    .code-lines i { color:#c4a7ff;font-style:normal; }
+
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+
+    .glass-card {
+      border:1px solid var(--border);
+      border-radius:24px;
+      background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+      backdrop-filter:blur(16px);
+      box-shadow:0 18px 45px #0005;
+      padding:28px;
+      transition:.35s;
+    }
+
+    .glass-card:hover {
+      transform:translateY(-8px);
+      border-color:rgba(56,189,248,.35);
+      box-shadow:0 24px 55px #0007;
+    }
+
+    .service-icon {
+      width:54px;
+      height:54px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      font-size:1.55rem;
+      background:linear-gradient(135deg,rgba(59,130,246,.25),rgba(139,92,246,.25));
+      margin-bottom:22px;
+    }
+
+    .glass-card h3 {
+      font-family:'Space Grotesk',sans-serif;
+      font-size:1.35rem;
+      margin:0 0 12px;
+    }
+
+    .glass-card p {
+      color:var(--muted);
+      line-height:1.7;
+      margin:0 0 24px;
+    }
+
+    .service-card .btn {
+      width:100%;
+      background:linear-gradient(110deg,var(--blue),var(--purple));
+      color:#fff;
+    }
+
+    .steps {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+
+    .step {
+      position:relative;
+      padding:26px;
+      border:1px solid var(--border);
+      border-radius:22px;
+      background:var(--glass);
+    }
+
+    .step-num {
+      display:inline-grid;
+      place-items:center;
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--blue),var(--purple));
+      font-weight:800;
+      margin-bottom:18px;
+    }
+
+    .step h3 { margin:0 0 10px; }
+
+    .step p {
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.65;
+      margin:0;
+    }
+
+    .payment-wrap {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+      align-items:center;
+    }
+
+    .payment-card { text-align:center;padding:42px; }
+
+    .pix-key {
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(1.4rem,4vw,2.25rem);
+      font-weight:700;
+      letter-spacing:.04em;
+      margin:18px 0;
+    }
+
+    .copy-status {
+      min-height:24px;
+      color:#86efac;
+      font-weight:700;
+      margin:14px 0 0;
+    }
+
+    .security-list { display:grid;gap:16px; }
+
+    .security-item {
+      display:flex;
+      gap:15px;
+      align-items:flex-start;
+    }
+
+    .security-item span {
+      width:38px;
+      height:38px;
+      flex:none;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:rgba(56,189,248,.12);
+      color:var(--cyan);
+    }
+
+    .security-item h3 { margin:0 0 5px; }
+
+    .security-item p {
+      color:var(--muted);
+      margin:0;
+      line-height:1.6;
+    }
+
+    .demo-card { padding:0;overflow:hidden; }
+    .demo-content { padding:28px; }
+
+    .demo-content p {
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .demo-frame {
+      width:100%;
+      height:480px;
+      display:block;
+      border:0;
+      border-top:1px solid var(--border);
+      background:#070710;
+    }
+
+    .demo-actions {
+      display:flex;
+      gap:12px;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+
+    .demo-actions .btn { font-size:.9rem; }
+
+    .contact-panel {
+      text-align:center;
+      padding:55px 28px;
+    }
+
+    .contact-panel p {
+      color:var(--muted);
+      line-height:1.7;
+      max-width:620px;
+      margin:0 auto 28px;
+    }
+
+    .footer {
+      border-top:1px solid var(--border);
+      padding:28px 0;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    .float-wa {
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      z-index:60;
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:#25d366;
+      color:#fff;
+      font-size:1.7rem;
+      box-shadow:0 12px 30px #0009;
+      transition:.25s;
+    }
+
+    .float-wa:hover { transform:translateY(-5px) scale(1.05); }
+
+    .reveal {
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity .7s ease,transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity:1;
+      transform:none;
+    }
+
+    @media(max-width:820px) {
+      .menu-btn { display:block; }
+
+      .nav-links {
+        position:absolute;
+        top:78px;
+        left:0;
+        right:0;
+        padding:20px 4%;
+        background:#0b0f19f2;
+        border-bottom:1px solid var(--border);
+        display:none;
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .nav-links.open { display:flex; }
+
+      .hero-grid,.payment-wrap { grid-template-columns:1fr; }
+      .hero-art { height:340px; }
+      .cards { grid-template-columns:1fr; }
+      .steps { grid-template-columns:repeat(2,1fr); }
+      .hero h1 { font-size:clamp(3.2rem,15vw,5.2rem); }
+    }
+
+    @media(max-width:520px) {
+      .section { padding:72px 0; }
+      .hero { padding-top:110px; }
+      .hero-art { height:280px; }
+      .steps { grid-template-columns:1fr; }
+      .payment-card { padding:30px 18px; }
+      .demo-frame { height:390px; }
+      .float-wa {
+        right:16px;
+        bottom:16px;
+        width:54px;
+        height:54px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after {
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+      }
+      .reveal { opacity:1;transform:none; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <nav class="container nav" aria-label="Navegação principal">
+    <a class="logo" href="#inicio">Miguelzinho <span>Studio</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="#pagamento">Pagamento/Pix</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Estúdio digital criativo</span>
+
+      <h1>
+        Experiências digitais que
+        <span class="gradient-text">marcam presença.</span>
+      </h1>
+
+      <p>
+        Sites profissionais, aplicativos intuitivos e convites interativos
+        criados com tecnologia, estratégia e personalidade para transformar
+        sua ideia em uma experiência inesquecível.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#servicos">Solicitar Orçamento →</a>
+        <a class="btn btn-secondary" href="#convite-demo">Ver convite de exemplo</a>
+      </div>
+    </div>
+
+    <div class="hero-art reveal" aria-hidden="true">
+      <div class="code-window">
+        <div class="code-top">
+          <i class="dot"></i>
+          <i class="dot"></i>
+          <i class="dot"></i>
+        </div>
+
+        <div class="code-lines">
+          &lt;<b>experiência</b>&gt;<br>
+          &nbsp;&nbsp;criatividade: <i>100%</i>;<br>
+          &nbsp;&nbsp;tecnologia: <i>avançada</i>;<br>
+          &lt;/<b>experiência</b>&gt;
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicos">
+  <div class="container">
+
+    <div class="section-title reveal">
+      <span class="eyebrow">O que criamos</span>
+      <h2>Serviços feitos para <span class="gradient-text">se destacar</span></h2>
+      <p>Soluções digitais modernas, responsivas e personalizadas para o seu negócio ou evento.</p>
+    </div>
+
+    <div class="cards">
+
+      <article class="glass-card service-card reveal">
+        <div class="service-icon">🌐</div>
+        <h3>Criação de Sites Profissionais</h3>
+        <p>Sites institucionais, landing pages e portfólios modernos, rápidos, responsivos e preparados para converter visitantes em clientes.</p>
+        <a class="btn" href="https://wa.me/554399670424?text=Ol%C3%A1%2C%20Miguelzinho%20Studio!%20Tenho%20interesse%20na%20Cria%C3%A7%C3%A3o%20de%20Sites%20Profissionais." target="_blank" rel="noopener">Contratar</a>
+      </article>
+
+      <article class="glass-card service-card reveal">
+        <div class="service-icon">📱</div>
+        <h3>Desenvolvimento de Aplicativos</h3>
+        <p>Apps personalizados, rápidos e intuitivos, com uma experiência fluida e pensada para atender às necessidades do seu público.</p>
+        <a class="btn" href="https://wa.me/554399670424?text=Ol%C3%A1%2C%20Miguelzinho%20Studio!%20Tenho%20interesse%20no%20Desenvolvimento%20de%20Aplicativos." target="_blank" rel="noopener">Contratar</a>
+      </article>
+
+      <article class="glass-card service-card reveal">
+        <div class="service-icon">🎉</div>
+        <h3>Convites Interativos e Animados</h3>
+        <p>Convites digitais temáticos e personalizados para festas e eventos, com animações, confirmação de presença e detalhes essenciais.</p>
+        <a class="btn" href="https://wa.me/554399670424?text=Ol%C3%A1%2C%20Miguelzinho%20Studio!%20Tenho%20interesse%20em%20Convites%20Interativos%20e%20Animados." target="_blank" rel="noopener">Contratar</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="como-funciona">
+  <div class="container">
+
+    <div class="section-title reveal">
+      <span class="eyebrow">Processo simples</span>
+      <h2>Da ideia ao <span class="gradient-text">lançamento</span></h2>
+      <p>Um fluxo transparente para você acompanhar cada etapa do projeto.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step reveal">
+        <span class="step-num">1</span>
+        <h3>Conversa</h3>
+        <p>Você conta sua ideia, objetivos e o que deseja transmitir.</p>
+      </article>
+
+      <article class="step reveal">
+        <span class="step-num">2</span>
+        <h3>Planejamento</h3>
+        <p>Definimos estilo, estrutura, funcionalidades e prazo.</p>
+      </article>
+
+      <article class="step reveal">
+        <span class="step-num">3</span>
+        <h3>Criação</h3>
+        <p>Seu projeto ganha vida com design moderno e tecnologia.</p>
+      </article>
+
+      <article class="step reveal">
+        <span class="step-num">4</span>
+        <h3>Entrega</h3>
+        <p>Revisamos, ajustamos e colocamos sua experiência no ar.</p>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="pagamento">
+  <div class="container">
+
+    <div class="section-title reveal">
+      <span class="eyebrow">Pagamento seguro</span>
+      <h2>Praticidade com <span class="gradient-text">Pix</span></h2>
+      <p>Use a chave oficial da Miguelzinho Studio para realizar seu pagamento com rapidez.</p>
+    </div>
+
+    <div class="payment-wrap">
+
+      <div class="glass-card payment-card reveal">
+        <span class="eyebrow">Chave Pix oficial</span>
+        <div class="pix-key" id="pixKey">5543996834069</div>
+        <button class="btn btn-primary" id="copyPix" type="button">Copiar Chave Pix</button>
+        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="security-list reveal">
+
+        <div class="security-item">
+          <span>✓</span>
+          <div>
+            <h3>Pagamento rápido</h3>
+            <p>Transferência instantânea e sem complicação.</p>
+          </div>
+        </div>
+
+        <div class="security-item">
+          <span>🔒</span>
+          <div>
+            <h3>Chave oficial</h3>
+            <p>Confira sempre o número antes de concluir a transferência.</p>
+
+
+          <a
+            class="btn btn-secondary"
+            href="https://wa.me/554399670424?text=Ol%C3%A1%2C%20Miguelzinho%20Studio!%20Gostaria%20de%20um%20convite%20interativo%20como%20esse."
+            target="_blank"
+            rel="noopener">
+            mandar seu comprovante via whattsapp
+          </a>
+
+        </div>
+      
+      </iframe>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contato">
+  <div class="c
